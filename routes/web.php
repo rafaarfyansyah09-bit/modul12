@@ -1,0 +1,16 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\EmployeeController;
+
+Route::redirect('/', '/employees');
+
+Route::get('/home', [HomeController::class, 'index'])->name('home');
+
+Route::get('/profile', ProfileController::class)->name('profile');
+
+Route::view('/welcome', 'welcome')->name('welcome');
+
+Route::resource('employees', EmployeeController::class);
